@@ -13,3 +13,15 @@ def load_mat_session(filepath):
         return [T]
     else:
         raise ValueError("Unexpected structure in TInfo_new")
+
+# Split one UnitT_TT field into a list of per-unit spike-time arrays.
+# With squeeze_me=True a multi-unit tetrode loads as an object array (one entry
+# per unit), but a single-unit tetrode collapses to that unit's own numeric
+# spike array (a scalar if it has one spike), which is still a single unit.
+def split_units(value):
+    if isinstance(value, np.ndarray) and value.dtype == object:
+        return [np.asarray(u, dtype=float).ravel() for u in value]
+    arr = np.asarray(value, dtype=float)
+    if arr.ndim == 2:
+        return [arr[:, i] for i in range(arr.shape[1])]
+    return [arr.ravel()]
