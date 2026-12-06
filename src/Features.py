@@ -1,5 +1,6 @@
 # src/Features.py
 import numpy as np
+from .Loader import split_units
 
 def extract_firing_rate(T, label_type='slant', window=(0, 0.2)):
     X = []
@@ -11,9 +12,7 @@ def extract_firing_rate(T, label_type='slant', window=(0, 0.2)):
     for tt in range(1, 9):
         tt_field = f'UnitT_TT{tt}'
         if hasattr(trial0, tt_field):
-            tt_units = getattr(trial0, tt_field)
-            if not isinstance(tt_units, (list, tuple, np.ndarray)):
-                tt_units = [tt_units]
+            tt_units = split_units(getattr(trial0, tt_field))
             for unit_idx in range(len(tt_units)):
                 neuron_map.append((tt, unit_idx))
 
@@ -35,21 +34,12 @@ def extract_firing_rate(T, label_type='slant', window=(0, 0.2)):
                 features.append(0)
                 continue
 
-            units = getattr(trial, tt_field)
-            if not isinstance(units, (list, tuple, np.ndarray)):
-                units = [units]
-
+            units = split_units(getattr(trial, tt_field))
             if unit_idx >= len(units):
                 features.append(0)
                 continue
 
-            unit_spikes = units[unit_idx]
-            if unit_spikes is None:
-                features.append(0)
-                continue
-
-            unit_spikes = np.atleast_1d(unit_spikes)
-            aligned_spikes = unit_spikes - stim_onset
+            aligned_spikes = units[unit_idx] - stim_onset
             in_window = (aligned_spikes >= window[0]) & (aligned_spikes <= window[1])
             firing_rate = np.sum(in_window) / (window[1] - window[0])
             features.append(firing_rate)

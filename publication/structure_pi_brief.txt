@@ -1,0 +1,55 @@
+NEAR-SYNCHRONOUS CIP–V3A ACTIVITY CONSTRAINS CANDIDATE CIRCUIT MODELS
+PI discussion brief · 28 November 2026
+
+Finding
+
+In four simultaneous CIP–V3A recordings from one animal, weak population
+coupling was strongest near zero lag within the same trial. Current network
+simulations underrepresent this joint variability.
+
+Evidence in the recordings
+
+Each of the four recording pairs contributed 768 balanced trials, one trial
+for each of 96 visual conditions in each of eight complete export blocks.
+After condition and export-block adjustment, the 5 ms zero-lag correlations
+were .0234, .0193, .0498 and .0263 (pairs 1–4). Across all 40,320 whole-block
+assignments per pair, two-sided zero-lag p-values ranged from .000025 to
+.000124, conditional on exchangeability of export blocks.
+
+Keeping the real trials paired and shifting one area's activity, mean r at
+−5 to +5 ms exceeded mean r at absolute lags of 20–50 ms in all four pairs
+after stimulus onset (Δr = .010–.028). Both areas served in turn as the fixed
+time reference. After removing each area's local 50 ms mean within each trial,
+all contrasts remained positive (Δr = .009–.032). The near-lag advantage was
+also present before onset. Zero-lag r remained positive after omitting any one
+tetrode or export block. A native-timestamp check retained 91% of r after
+subtracting the contribution of spike pairs within one 30-kHz sample.
+
+What the simulations add
+
+Among 32 archived graph-by-fold comparisons, 13 met the average-rate
+criterion for all four primary architectures. Eight also matched the 5-ms
+population time course. Zero additionally matched residual spike-count
+variance in both areas. The time-course and variance tolerances use twice
+the corresponding recording-pair repeatability errors as analysis margins.
+Within each primary architecture's own rate-and-time-course passes, simulated
+residual variance averaged 43–44% of recorded variance in CIP and 29–30%
+in V3A.
+
+Interpretation for the meeting
+
+The same-trial timing contrast gives candidate circuits a measurable target.
+Common input, direct coupling and indirect pathways remain compatible with
+the recordings. This is a retrospective, single-animal result. The exports
+carry trial-relative clocks. Acquisition chronology, interruptions and
+recording stability remain unverified, so the whole-block p-values are
+conditional references. The timing contrasts and effect sizes can be shown
+directly. For the meeting, confirm the export chronology and ask whether
+acquisition logs and spike-sorting quality records are available.
+
+Reproducible results
+
+results/mechanistic_structure_pairing/summary.json
+results/mechanistic_structure_timing_sensitivity/summary.json
+results/mechanistic_structure_model_adequacy/summary.json
+results/mechanistic_structure_pi/structure_robustness.png

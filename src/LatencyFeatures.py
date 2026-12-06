@@ -1,5 +1,6 @@
 # src/LatencyFeatures.py
 import numpy as np
+from .Loader import split_units
 
 def extract_latency_matrix(T, window=(0, 0.4), max_latency=np.inf):
     """
@@ -11,9 +12,7 @@ def extract_latency_matrix(T, window=(0, 0.4), max_latency=np.inf):
     for tt in range(1, 9):
         field = f'UnitT_TT{tt}'
         if hasattr(trial0, field):
-            units = getattr(trial0, field)
-            if not isinstance(units, (list, tuple, np.ndarray)):
-                units = [units]
+            units = split_units(getattr(trial0, field))
             for idx in range(len(units)):
                 neuron_map.append((tt, idx))
 
@@ -32,20 +31,15 @@ def extract_latency_matrix(T, window=(0, 0.4), max_latency=np.inf):
 
         latencies = []
         for tt, unit_idx in neuron_map:
-            spikes = []
             field = f'UnitT_TT{tt}'
             if hasattr(trial, field):
-                units = getattr(trial, field)
-                if not isinstance(units, (list, tuple, np.ndarray)):
-                    units = [units]
+                units = split_units(getattr(trial, field))
                 if unit_idx < len(units):
-                    unit_spikes = np.atleast_1d(units[unit_idx])
-                    if unit_spikes is not None:
-                        rel_spikes = unit_spikes - stim_time
-                        valid = rel_spikes[(rel_spikes >= window[0]) & (rel_spikes <= window[1])]
-                        if len(valid) > 0:
-                            latencies.append(np.min(valid))
-                            continue
+                    rel_spikes = units[unit_idx] - stim_time
+                    valid = rel_spikes[(rel_spikes >= window[0]) & (rel_spikes <= window[1])]
+                    if len(valid) > 0:
+                        latencies.append(np.min(valid))
+                        continue
             latencies.append(np.nan)  # no spike = NaN
         latency_matrix.append(latencies)
 
